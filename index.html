@@ -3,8 +3,8 @@
 <meta name="theme-color" content="#05120d"><meta name="description" content="Guarde seus arquivos com privacidade ou compartilhe-os na Galeria Violet por 30 dias.">
 <title>Violet Drive</title><link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet"><style>
 :root{color-scheme:dark;--ink:#f4fff9;--muted:#a9c4b6;--mint:#2ee6a8;--violet:#8b5cf6;--pink:#ff5fc8;--amber:#ffc857;--glass:rgba(255,255,255,.06);--stroke:rgba(255,255,255,.15);--danger:#ff9db5}
-*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.55 "DM Sans",system-ui,sans-serif;background:#05120d;overflow-x:hidden}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;width:100%;max-width:100%;overflow-x:hidden}
+body{margin:0;width:100%;max-width:100%;min-height:100vh;color:var(--ink);font:15px/1.55 "DM Sans",system-ui,sans-serif;background:#05120d;overflow-x:hidden}
 /* luz de “mesa de trabalho” + papel quadriculado */
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:
  radial-gradient(50% 36% at 8% -6%,rgba(46,230,168,.4),transparent 70%),
@@ -40,7 +40,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;background-image:linear
 .btn-primary{background:linear-gradient(120deg,var(--mint),#22c55e 55%,var(--violet));color:#05120d;box-shadow:0 14px 32px rgba(46,230,168,.35),inset 0 1px 0 rgba(255,255,255,.45)}
 .btn-quiet{background:var(--glass);border-color:var(--stroke);color:#eafff4;backdrop-filter:blur(12px)}
 .btn-small{padding:9px 14px;font-size:12px}
-main{width:min(1180px,calc(100% - 28px));margin:0 auto;padding:clamp(38px,6vw,66px) 0 30px;position:relative;z-index:1}
+main{width:min(1180px,calc(100% - 28px));min-width:0;margin:0 auto;padding:clamp(38px,6vw,66px) 0 30px;position:relative;z-index:1}
 /* hero-pasta: aba de pasta + arquivos espiando */
 .folder-wrap{position:relative;animation:rise .7s .08s cubic-bezier(.2,1.4,.3,1) both}
 .folder-tab{position:absolute;top:-26px;left:34px;z-index:2;padding:10px 26px 16px;border-radius:20px 26px 0 0;background:linear-gradient(110deg,rgba(46,230,168,.5),rgba(139,92,246,.45));border:1px solid var(--stroke);border-bottom:0;color:#eafff4;font:800 12px "Manrope",sans-serif;letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(14px)}
@@ -104,7 +104,7 @@ dialog{width:min(510px,calc(100% - 28px));padding:32px;border:1px solid var(--st
 dialog::backdrop{background:rgba(3,12,9,.78);backdrop-filter:blur(7px)}
 dialog h2{margin:0;font:800 26px "Manrope",sans-serif;letter-spacing:-.5px}.sub{margin:7px 0 20px;color:var(--muted);font-size:13px}
 form{display:grid;gap:14px}.field{display:grid;gap:7px;color:#eafff4;font-size:12px;font-weight:700}
-.field input,.drop-zone input{width:100%;padding:14px 16px;border:1px solid var(--stroke);border-radius:16px;background:rgba(255,255,255,.07);color:#fff;font:13px "DM Sans",sans-serif;outline:none}
+.field input,.drop-zone input{min-width:0;max-width:100%;width:100%;padding:14px 16px;border:1px solid var(--stroke);border-radius:16px;background:rgba(255,255,255,.07);color:#fff;font:13px "DM Sans",sans-serif;outline:none}
 .field input:focus{border-color:var(--mint);box-shadow:0 0 0 4px rgba(46,230,168,.15)}
 .drop-zone{display:grid;gap:9px;padding:20px;border:1.5px dashed rgba(46,230,168,.6);border-radius:20px;background:rgba(46,230,168,.07);color:#dff5ea;font-size:12px;font-weight:700}
 .drop-zone input{padding:9px;font-weight:400}
@@ -116,7 +116,43 @@ form{display:grid;gap:14px}.field{display:grid;gap:7px;color:#eafff4;font-size:1
 .modal-status{min-height:20px;color:var(--muted);font-size:12px}
 .form-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 @media(max-width:980px){.file-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.peek{display:none}.tabs{order:3;width:100%;justify-content:center}.topnav{flex-wrap:wrap;border-radius:34px}}
-@media(max-width:620px){.file-grid{grid-template-columns:1fr}.account-email{display:none}.brand>span:last-child>span:last-child{display:none}.content-head{flex-direction:column;align-items:stretch}.toolbar{width:100%}.search{flex:1;width:auto}.privacy-choice{grid-template-columns:1fr}.form-actions .btn{flex:1}.hero h1{letter-spacing:-2px}#sideAuth .nav-icon{display:none}}
+@media(max-width:620px){.file-grid{grid-template-columns:minmax(0,1fr)}.account-email{display:none}.brand>span:last-child>span:last-child{display:none}.content-head{flex-direction:column;align-items:stretch}.toolbar{width:100%}.search{flex:1;width:auto}.privacy-choice{grid-template-columns:minmax(0,1fr)}.form-actions .btn{flex:1}.hero h1{letter-spacing:-2px}#sideAuth .nav-icon{display:none}}
+/* celular de verdade (Firefox mobile, ~360px): nav em grade, nada rotacionado vazando */
+@media(max-width:640px){
+ .topnav,main{width:calc(100% - 20px)}
+ .topnav{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;padding:10px 12px;top:10px;margin-top:10px;border-radius:28px}
+ .brand{min-width:0;font-size:19px;gap:8px}
+ .brand-mark{width:38px;height:38px}
+ .top-actions{min-width:0;justify-self:end}
+ .account-pill{padding:4px 5px 4px 10px;gap:7px}
+ .tabs{grid-column:1/-1;order:3;width:100%;min-width:0;margin:0}
+ .nav-item{flex:1 1 0;min-width:0;justify-content:center;padding:10px 6px;font-size:12.5px;white-space:normal;text-align:center;gap:6px}
+ .nav-icon{width:20px;height:20px;font-size:12px;flex:none}
+ #sideAuth{grid-column:1/-1;order:4;flex:none;width:100%;padding:9px 12px}
+ .btn{max-width:100%}
+ #openAuth{white-space:nowrap;padding:11px 15px}
+ .folder-tab{left:18px;max-width:calc(100% - 36px);padding:9px 18px 14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .hero{grid-template-columns:minmax(0,1fr);padding:30px 20px 24px;border-radius:30px;gap:20px}
+ .hero>div{min-width:0}
+ .hero h1{font-size:clamp(34px,10.5vw,46px);letter-spacing:-1.6px;overflow-wrap:anywhere}
+ .hero p{font-size:15px;max-width:100%}
+ .eyebrow{max-width:100%;letter-spacing:.07em}
+ .hero-note,.storage-card,.notice{transform:none;max-width:100%}
+ .storage-card{padding:20px}
+ .content-head h2{font-size:clamp(27px,8.5vw,36px);overflow-wrap:anywhere}
+ .toolbar{gap:9px;min-width:0}
+ .search{min-width:0;padding:0 16px}
+ #openUpload{flex:none;white-space:nowrap;padding:14px 18px}
+ .file-card:nth-child(odd),.file-card:nth-child(even){transform:none}
+ .file-card:hover{transform:none}
+ .badge{transform:none;max-width:calc(100% - 36px);overflow:hidden;text-overflow:ellipsis}
+ .file-name,.file-meta{min-width:0}
+ .file-actions .btn{min-width:0;white-space:normal}
+ .empty{padding:30px 16px;min-height:200px}
+ dialog{width:calc(100% - 20px);padding:22px 18px;border-radius:26px}
+ dialog h2{overflow-wrap:anywhere}
+ img,input{max-width:100%}
+}
 </style></head><body>
 <header class="topnav" aria-label="Navegação do Drive">
 <a class="brand" href="#home" aria-label="Violet Drive início"><span class="brand-mark"></span><span>Violet<span class="brand-dot">.</span><span>Drive</span></span></a>
